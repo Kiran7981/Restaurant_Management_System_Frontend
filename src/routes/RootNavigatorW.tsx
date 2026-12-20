@@ -7,9 +7,10 @@ import Placeholder from "../pages/Placeholder";
 
 import MenuIcon from "@mui/icons-material/Menu";
 import HomeIcon from "@mui/icons-material/Home";
-import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import OrderIcon from '@mui/icons-material/RestaurantMenu';
 import TableRestaurantIcon from "@mui/icons-material/TableRestaurant";
+import BillIcon from "@mui/icons-material/ReceiptLong";
 import SettingsIcon from "@mui/icons-material/Settings";
 
 const RootNavigatorW = () => {
@@ -34,11 +35,11 @@ const RootNavigatorW = () => {
                     h-[calc(100dvh-120px)]
                     min-h-[300px]
                     max-h-[720px]
-                    shrink-0
+                    // shrink-0
                     bg-[#B89A78]
                     text-white
                     flex flex-col
-                    p-2 md:p-3
+                    // p-2 md:p-3
                     rounded-[8px]
                     transition-all duration-300
                 `}
@@ -74,18 +75,23 @@ const RootNavigatorW = () => {
                     </NavLink>
 
                     <NavLink to="/waiter/orders" className={navClass}>
-                        <ReceiptLongIcon />
+                        <OrderIcon />
                         {isOpen && <span className="hidden md:inline">Orders</span>}
                     </NavLink>
 
                     <NavLink to="/waiter/menu" className={navClass}>
-                        <RestaurantMenuIcon />
+                        <MenuBookIcon />
                         {isOpen && <span className="hidden md:inline">Menu</span>}
                     </NavLink>
 
                     <NavLink to="/waiter/tables" className={navClass}>
                         <TableRestaurantIcon />
                         {isOpen && <span className="hidden md:inline">Tables</span>}
+                    </NavLink>
+
+                    <NavLink to="/waiter/bill-payment" className={navClass}>
+                        <BillIcon />
+                        {isOpen && <span className="hidden md:inline">Bill & Payment</span>}
                     </NavLink>
 
                     <div className="border-t border-white w-full my-1" />

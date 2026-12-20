@@ -15,8 +15,8 @@ function App() {
             <Box className="
                 flex flex-1
                 gap-2 sm:gap-3 md:gap-4
-                p-2 sm:p-3 md:p-4
-                pt-[120px] sm:pt-[88px] md:pt-[96px]
+                p-0 sm:p-3 md:p-2
+                pt-[120px] sm:pt-[88px] md:pt-[100px]
             ">
                 <RootNavigatorW />
             </Box>
