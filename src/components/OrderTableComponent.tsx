@@ -81,7 +81,8 @@ const OrderTableComponent = () => {
             component={Paper}
             sx={{
                 width: '100%',
-                maxHeight: 400,
+                height: '100%',
+                maxHeight: '100%',
                 overflow: 'auto',
                 borderRadius: '8px',
             }}

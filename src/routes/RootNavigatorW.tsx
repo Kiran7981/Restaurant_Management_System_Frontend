@@ -30,10 +30,10 @@ const RootNavigatorW = () => {
 
             {/* Sidebar */}
             <aside
-                className={`
-                    
+                className={`                    
                     ${isOpen ? "w-[70px] md:w-[204px]" : "w-[70px]"}
                     h-[calc(100dvh-120px)]
+                    sticky top-[120px] sm:top-[88px] md:top-[100px] self-start
                     min-h-[300px]
                     max-h-[720px]
                     shrink-0
@@ -43,6 +43,7 @@ const RootNavigatorW = () => {
                     p-2 md:p-3
                     rounded-[8px]
                     transition-all duration-300
+                    overflow-y-auto
                 `}
             >
 
@@ -106,7 +107,7 @@ const RootNavigatorW = () => {
             </aside>
 
             {/* Page Content and Routes */}
-            <main className="flex-1 min-w-0">
+            <main className="flex-1 min-w-0 relative z-10">
                 <Routes>
                     <Route path="/waiter" element={<OverviewPage />} />
                     <Route path="/waiter/orders" element={<Placeholder />} />
