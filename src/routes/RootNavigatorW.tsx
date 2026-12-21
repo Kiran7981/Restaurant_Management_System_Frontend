@@ -31,15 +31,16 @@ const RootNavigatorW = () => {
             {/* Sidebar */}
             <aside
                 className={`
+                    
                     ${isOpen ? "w-[70px] md:w-[204px]" : "w-[70px]"}
                     h-[calc(100dvh-120px)]
                     min-h-[300px]
                     max-h-[720px]
-                    // shrink-0
+                    shrink-0
                     bg-[#B89A78]
                     text-white
                     flex flex-col
-                    // p-2 md:p-3
+                    p-2 md:p-3
                     rounded-[8px]
                     transition-all duration-300
                 `}

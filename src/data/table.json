@@ -1,4 +1,50 @@
-{
-    "totalTables": 10,
-    "availableTables": 5
-}
+[
+    {
+        "id": 1,
+        "tableNumber": "Table 01",
+        "seats": 4,
+        "status": "Available"
+    },
+    {
+        "id": 2,
+        "tableNumber": "Table 02",
+        "seats": 2,
+        "status": "Busy"
+    },
+    {
+        "id": 3,
+        "tableNumber": "Table 03",
+        "seats": 6,
+        "status": "Available"
+    },
+    {
+        "id": 4,
+        "tableNumber": "Table 04",
+        "seats": 4,
+        "status": "Busy"
+    },
+    {
+        "id": 5,
+        "tableNumber": "Table 05",
+        "seats": 4,
+        "status": "Available"
+    },
+    {
+        "id": 6,
+        "tableNumber": "Table 06",
+        "seats": 2,
+        "status": "Busy"
+    },
+    {
+        "id": 7,
+        "tableNumber": "Table 07",
+        "seats": 6,
+        "status": "Available"
+    },
+    {
+        "id": 8,
+        "tableNumber": "Table 08",
+        "seats": 4,
+        "status": "Available"
+    }
+]

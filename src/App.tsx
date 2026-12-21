@@ -13,6 +13,7 @@ function App() {
 
             {/* Main Layout */}
             <Box className="
+
                 flex flex-1
                 gap-2 sm:gap-3 md:gap-4
                 p-0 sm:p-3 md:p-2

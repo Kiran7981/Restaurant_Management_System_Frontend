@@ -5,10 +5,12 @@ import TodayOrderW from "../../../components/WaiterComponent/TodayOrderW";
 import Preparing from "../../../components/Preparing";
 import Served from "../../../components/Served";
 import AvailableTable from "../../../components/AvailableTable";
+import TableOverview from "../../../components/TableOverview";
+import RecentOrder from "../../../components/WaiterComponent/RecentOrderW";
 
 const OverviewPage = () => {
     return (
-        <div className="w-full min-w-0 p-2 sm:p-4 md:p-6">
+        <div className="w-full min-w-0 p-2 sm:p-4 md:p-6 overflow-y-auto flex flex-col gap-4">
 
             <div className="
                 flex flex-col
@@ -48,6 +50,10 @@ const OverviewPage = () => {
                 <Preparing />
                 <Served />
                 <AvailableTable />
+            </div>
+            <div className="w-full mt-4 flex flex-col sm:flex-row justify-between gap-8">
+                <TableOverview />
+                <RecentOrder />
             </div>
         </div>
     );

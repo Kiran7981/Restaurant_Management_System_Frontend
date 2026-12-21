@@ -22,7 +22,7 @@ const AvailableTable = () => {
 
             {/* Order count */}
             <span className="text-[24px] font-bold">
-                {tableData.availableTables}
+                {tableData.filter(table => table.status === "Available").length}
             </span>
 
             {/* Icon and label */}
