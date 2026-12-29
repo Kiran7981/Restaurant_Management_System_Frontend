@@ -1,3 +1,5 @@
+import tableImage from '../assets/table.jpg';
+
 export type TableStatus = "Available" | "Busy";
 
 interface TableComponentProps {
@@ -15,37 +17,51 @@ const TableComponent = ({
     const isAvailable = status === "Available";
 
     return (
-        <button className={`
-            w-full max-w-[200px] min-h-[40px] max-h-[96px] min-w-[100px]
-            rounded-[12px] border-2
-            flex flex-col items-center justify-center
-            gap-2 p-4 shadow-md
-            ${
-                isAvailable
-                    ? "border-green-500 bg-green-50"
-                    : "border-red-500 bg-red-50"
-            }
-            hover:bg-white hover:shadow-lg hover:shadow-black/25
-            transition-colors
-        `}>
-            <h2 className="text-[16px] font-bold text-[#806351]">
-                {tableNumber}
-            </h2>
+        <button
+            className={`
+                relative overflow-hidden
+                w-full max-w-[300px] min-w-[100px]
+                min-h-[40px] h-[150px] max-h-[200px]
+                rounded-[12px]
+                flex flex-col items-center justify-center
+                gap-2 p-4
+                shadow-md
+                transition-all duration-300
+                hover:shadow-lg hover:shadow-black/30
+                hover:scale-[1.02]
+            `}
+            style={{
+                backgroundImage: `url(${tableImage})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+            }}
+        >
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-black/50" />
 
-            <p className="text-[12px] text-gray-600">
-                {seats} Seats
-            </p>
+            {/* Table information */}
+            <div className="relative z-10 flex flex-col items-center justify-center gap-2">
 
-            <span className={`
-                px-4 py-1 rounded-full text-[13px] font-semibold
-                ${
-                    isAvailable
-                        ? "bg-green-200 text-green-800"
-                        : "bg-red-200 text-red-800"
-                }
-            `}>
-                {status}
-            </span>
+                <h2 className="text-[18px] font-bold text-white">
+                    {tableNumber}
+                </h2>
+
+                <p className="text-[13px] text-white">
+                    {seats} Seats
+                </p>
+
+                <span className={`
+                    px-4 py-1 rounded-full text-[12px] font-semibold
+                    ${
+                        isAvailable
+                            ? "bg-green-200 text-green-900"
+                            : "bg-red-200 text-red-900"
+                    }
+                `}>
+                    {status}
+                </span>
+
+            </div>
         </button>
     );
 };

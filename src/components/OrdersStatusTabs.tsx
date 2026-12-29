@@ -79,67 +79,67 @@ const OrderStatusTabs = () => {
 
     // Change order to the next status
     const handleDone = (orderId: number) => {
-        setOrders((previousOrders) =>
-            previousOrders.map((order) => {
-                if (order.id !== orderId) {
-                    return order;
+    setOrders((previousOrders) =>
+        previousOrders.map((order) => {
+            if (order.id !== orderId) {
+                return order;
+            }
+
+            let nextStatus: OrderStatus;
+
+            if (order.paidInAdvance) {
+                // Workflow 1: Paid -> Preparing -> Served -> Complete
+                switch (order.status) {
+                    case 'Paid':
+                        nextStatus = 'Preparing';
+                        break;
+
+                    case 'Preparing':
+                        nextStatus = 'Served';
+                        break;
+
+                    case 'Served':
+                        nextStatus = 'Complete';
+                        break;
+
+                    case 'Complete':
+                        nextStatus = 'Complete';
+                        break;
+
+                    default:
+                        nextStatus = order.status;
                 }
+            } else {
+                // Workflow 2: Preparing -> Served -> Paid -> Complete
+                switch (order.status) {
+                    case 'Preparing':
+                        nextStatus = 'Served';
+                        break;
 
-                let nextStatus: OrderStatus;
+                    case 'Served':
+                        nextStatus = 'Paid';
+                        break;
 
-                if (order.paidInAdvance) {
-                    // Workflow 1: Paid -> Preparing -> Served -> Complete
-                    switch (order.status) {
-                        case 'Paid':
-                            nextStatus = 'Preparing';
-                            break;
+                    case 'Paid':
+                        nextStatus = 'Complete';
+                        break;
 
-                        case 'Preparing':
-                            nextStatus = 'Served';
-                            break;
+                    case 'Complete':
+                        nextStatus = 'Complete';
+                        break;
 
-                        case 'Served':
-                            nextStatus = 'Complete';
-                            break;
-
-                        case 'Complete':
-                            nextStatus = 'Complete';
-                            break;
-
-                        default:
-                            nextStatus = order.status;
-                    }
-                } else {
-                    // Workflow 2: Preparing -> Served -> Paid -> Complete
-                    switch (order.status) {
-                        case 'Preparing':
-                            nextStatus = 'Served';
-                            break;
-
-                        case 'Served':
-                            nextStatus = 'Paid';
-                            break;
-
-                        case 'Paid':
-                            nextStatus = 'Complete';
-                            break;
-
-                        case 'Complete':
-                            nextStatus = 'Complete';
-                            break;
-
-                        default:
-                            nextStatus = order.status;
-                    }
+                    default:
+                        nextStatus = order.status;
                 }
+            }
 
-                return {
-                    ...order,
-                    status: nextStatus,
-                };
-            })
-        );
-    };
+            return {
+                ...order,
+                status: nextStatus,
+            };
+        })
+    );
+};
 
     // All orders remain in the list, including completed orders.
     const tabs = [

@@ -13,6 +13,8 @@ import OrderIcon from '@mui/icons-material/RestaurantMenu';
 import TableRestaurantIcon from "@mui/icons-material/TableRestaurant";
 import BillIcon from "@mui/icons-material/ReceiptLong";
 import SettingsIcon from "@mui/icons-material/Settings";
+import MenuPage from "../pages/WaiterInterface/MainPages/MenuPage";
+import TablePage from "../pages/WaiterInterface/MainPages/TablePage";
 
 
 const RootNavigatorW = () => {
@@ -113,8 +115,8 @@ const RootNavigatorW = () => {
                 <Routes>
                     <Route path="/waiter" element={<OverviewPage />} />
                     <Route path="/waiter/orders" element={<OrdersPage />} />
-                    <Route path="/waiter/menu" element={<Placeholder />} />
-                    <Route path="/waiter/tables" element={<Placeholder />} />
+                    <Route path="/waiter/menu" element={<MenuPage />} />
+                    <Route path="/waiter/tables" element={<TablePage />} />
                     <Route path="/waiter/bill-payment" element={<Placeholder />} />
                     <Route path="/waiter/settings" element={<Placeholder />} />
 

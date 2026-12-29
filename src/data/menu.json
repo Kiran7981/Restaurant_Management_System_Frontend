@@ -1,3 +1,4 @@
+
 [
     {
         "id": 1,
@@ -5,7 +6,8 @@
         "category": "Main Course",
         "price": 8500,
         "description": "Fried rice with chicken and vegetables",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/chicken-fried-rice.jpg"
     },
     {
         "id": 2,
@@ -13,7 +15,8 @@
         "category": "Main Course",
         "price": 10000,
         "description": "Beef burger with cheese and vegetables",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/beef-burger.jpg"
     },
     {
         "id": 3,
@@ -21,7 +24,8 @@
         "category": "Appetizers",
         "price": 7000,
         "description": "Crispy fried chicken wings",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/chicken-wings.jpg"
     },
     {
         "id": 4,
@@ -29,7 +33,8 @@
         "category": "Snacks",
         "price": 4000,
         "description": "Crispy golden French fries",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/french-fries.jpg"
     },
     {
         "id": 5,
@@ -37,7 +42,8 @@
         "category": "Drinks",
         "price": 3500,
         "description": "Fresh orange juice",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/orange-juice.jpg"
     },
     {
         "id": 6,
@@ -45,7 +51,8 @@
         "category": "Drinks",
         "price": 4500,
         "description": "Chilled coffee",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/iced-coffee.jpg"
     },
     {
         "id": 7,
@@ -53,7 +60,8 @@
         "category": "Desserts",
         "price": 6000,
         "description": "Chocolate cake with cream",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/chocolate-cake.jpg"
     },
     {
         "id": 8,
@@ -61,6 +69,7 @@
         "category": "Special Menu",
         "price": 15000,
         "description": "Special pizza with mixed toppings",
-        "status": "Available"
+        "status": "Available",
+        "image": "/src/assets/menu/special-pizza.jpg"
     }
 ]
