@@ -1,9 +1,40 @@
-
+import { useState } from 'react';
 import ViewAllButton from './../ViewAllButton';
 import TableRestaurantIcon from '@mui/icons-material/TableRestaurant';
 import OrderTableComponent from '../OrderTableComponent';
+import orderData from '../../data/order.json';
+import type { Order, OrderStatus } from '../OrdersStatusTabs';
 
 const RecentOrder = () => {
+    const [orders, setOrders] = useState<Order[]>(orderData as Order[]);
+
+    const handleDone = (orderId: number) => {
+        setOrders((currentOrders) =>
+            currentOrders.map((order) => {
+                if (order.id !== orderId) {
+                    return order;
+                }
+
+                let nextStatus: OrderStatus;
+                switch (order.status) {
+                    case 'Preparing':
+                        nextStatus = 'Served';
+                        break;
+                    case 'Served':
+                        nextStatus = 'Complete';
+                        break;
+                    case 'Complete':
+                        nextStatus = 'Paid';
+                        break;
+                    default:
+                        nextStatus = 'Preparing';
+                }
+
+                return { ...order, status: nextStatus };
+            })
+        );
+    };
+
     return (
         <div className="
             w-full h-[336px]
@@ -38,7 +69,10 @@ const RecentOrder = () => {
                 flex-1 min-h-0 min-w-0
                 w-full
             ">
-                <OrderTableComponent />
+                <OrderTableComponent
+                    orders={orders.slice(0, 5)}
+                    onDone={handleDone}
+                />
             </div>
 
         </div>

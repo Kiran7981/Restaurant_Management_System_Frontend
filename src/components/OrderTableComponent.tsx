@@ -7,72 +7,39 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Chip from '@mui/material/Chip';
+import Button from '@mui/material/Button';
+import type { ChipProps } from '@mui/material/Chip';
 
-import orderData from '../data/order.json';
-import accountData from '../data/account.json';
+import type { Order, OrderStatus } from './OrdersStatusTabs';
 
-// Order status type
-type OrderStatus = "Served" | "Preparing" | "Complete";
-
-// Order interface
-interface Order {
-    id: number;
-    orderNumber: string;
-    tableNumber: string;
-    customerName: string;
-    items: number;
-    total: number;
-    status: OrderStatus;
-    waiterId: number;
-    waiterName: string;
-    createdAt: string;
+interface OrderTableComponentProps {
+    orders: Order[];
+    onDone?: (orderId: number) => void;
 }
 
-// Account interface
-interface Account {
-    id: number;
-    name: string;
-    username: string;
-    email: string;
-    phone: string;
-    role: "Waiter" | "Manager" | "Admin";
-    department: string;
-    status: string;
-    profileImage: string;
-    joinedDate: string;
-}
+const OrderTableComponent = ({
+    orders,
+    onDone,
+}: OrderTableComponentProps) => {
 
-// Convert JSON data to TypeScript types
-const orders = orderData as Order[];
-const user = accountData as Account;
-
-const OrderTableComponent = () => {
-
-    // Get current account
-    const currentUser = user;
-
-    // Filter orders according to account role
-    const visibleOrders =
-        currentUser.role === "Waiter"
-            ? orders.filter(
-                (order) => order.waiterId === currentUser.id
-            )
-            : orders;
-
-    // Get status colors
-    const getStatusColor = (status: OrderStatus) => {
+    const getStatusColor = (
+        status: OrderStatus
+    ): ChipProps['color'] => {
         switch (status) {
-            case "Preparing":
-                return "warning";
+            case 'Paid':
+                return 'secondary';
 
-            case "Served":
-                return "info";
+            case 'Preparing':
+                return 'warning';
 
-            case "Complete":
-                return "success";
+            case 'Served':
+                return 'info';
+
+            case 'Complete':
+                return 'success';
 
             default:
-                return "default";
+                return 'default';
         }
     };
 
@@ -89,11 +56,9 @@ const OrderTableComponent = () => {
         >
             <Table
                 stickyHeader
-                sx={{ minWidth: 850 }}
+                sx={{ minWidth: 950 }}
                 aria-label="orders table"
             >
-
-                {/* Table Header */}
                 <TableHead>
                     <TableRow>
                         <TableCell>Order ID</TableCell>
@@ -102,22 +67,17 @@ const OrderTableComponent = () => {
                         <TableCell align="center">Items</TableCell>
                         <TableCell align="right">Total</TableCell>
                         <TableCell>Status</TableCell>
-
-                        {currentUser.role !== "Waiter" && (
-                            <TableCell>Waiter</TableCell>
-                        )}
-
+                        <TableCell>Waiter</TableCell>
                         <TableCell>Date</TableCell>
+                        {onDone && (
+                            <TableCell align="center">Action</TableCell>
+                        )}
                     </TableRow>
                 </TableHead>
 
-                {/* Table Body */}
                 <TableBody>
-                    {visibleOrders.map((order) => (
-                        <TableRow
-                            key={order.id}
-                            hover
-                        >
+                    {orders.map((order) => (
+                        <TableRow key={order.id} hover>
                             <TableCell>
                                 {order.orderNumber}
                             </TableCell>
@@ -146,25 +106,42 @@ const OrderTableComponent = () => {
                                 />
                             </TableCell>
 
-                            {currentUser.role !== "Waiter" && (
-                                <TableCell>
-                                    {order.waiterName}
-                                </TableCell>
-                            )}
+                            <TableCell>
+                                {order.waiterName}
+                            </TableCell>
 
                             <TableCell>
                                 {order.createdAt}
                             </TableCell>
+
+                            {onDone && (
+                                <TableCell align="center">
+                                    <Button
+                                        variant="contained"
+                                        size="small"
+                                        onClick={() => onDone(order.id)}
+                                        disabled={order.status === 'Complete'}
+                                        sx={{
+                                            bgcolor: '#806351',
+                                            color: '#FFFFFF',
+                                            textTransform: 'none',
+                                            borderRadius: '6px',
+                                            '&:hover': {
+                                                bgcolor: '#A48767',
+                                            },
+                                        }}
+                                    >
+                                        Done
+                                    </Button>
+                                </TableCell>
+                            )}
                         </TableRow>
                     ))}
 
-                    {/* No Orders Message */}
-                    {visibleOrders.length === 0 && (
+                    {orders.length === 0 && (
                         <TableRow>
                             <TableCell
-                                colSpan={
-                                    currentUser.role === "Waiter" ? 7 : 8
-                                }
+                                colSpan={onDone ? 9 : 8}
                                 align="center"
                             >
                                 No orders found.
@@ -172,7 +149,6 @@ const OrderTableComponent = () => {
                         </TableRow>
                     )}
                 </TableBody>
-
             </Table>
         </TableContainer>
     );

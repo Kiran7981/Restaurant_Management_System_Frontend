@@ -1,3 +1,4 @@
+
 [
     {
         "id": 1,
@@ -9,7 +10,8 @@
         "status": "Preparing",
         "waiterId": 1,
         "waiterName": "Khi Khi",
-        "createdAt": "2026-12-21 09:30"
+        "createdAt": "2026-12-21 09:30",
+        "paidInAdvance": false
     },
     {
         "id": 2,
@@ -21,7 +23,8 @@
         "status": "Served",
         "waiterId": 2,
         "waiterName": "Mary",
-        "createdAt": "2026-12-21 09:45"
+        "createdAt": "2026-12-21 09:45",
+        "paidInAdvance": false
     },
     {
         "id": 3,
@@ -33,7 +36,8 @@
         "status": "Complete",
         "waiterId": 1,
         "waiterName": "Khi Khi",
-        "createdAt": "2026-12-21 10:00"
+        "createdAt": "2026-12-21 10:00",
+        "paidInAdvance": false
     },
     {
         "id": 4,
@@ -45,7 +49,8 @@
         "status": "Preparing",
         "waiterId": 2,
         "waiterName": "Mary",
-        "createdAt": "2026-12-21 10:15"
+        "createdAt": "2026-12-21 10:15",
+        "paidInAdvance": true
     },
     {
         "id": 5,
@@ -57,7 +62,8 @@
         "status": "Preparing",
         "waiterId": 1,
         "waiterName": "Khi Khi",
-        "createdAt": "2026-12-21 010:30"
+        "createdAt": "2026-12-21 10:30",
+        "paidInAdvance": false
     },
     {
         "id": 6,
@@ -69,7 +75,8 @@
         "status": "Served",
         "waiterId": 2,
         "waiterName": "Mary",
-        "createdAt": "2026-12-21 010:45"
+        "createdAt": "2026-12-21 10:45",
+        "paidInAdvance": true
     },
     {
         "id": 7,
@@ -81,7 +88,8 @@
         "status": "Complete",
         "waiterId": 1,
         "waiterName": "Khi Khi",
-        "createdAt": "2026-12-21 11:00"
+        "createdAt": "2026-12-21 11:00",
+        "paidInAdvance": true
     },
     {
         "id": 8,
@@ -93,7 +101,8 @@
         "status": "Preparing",
         "waiterId": 2,
         "waiterName": "Mary",
-        "createdAt": "2026-12-21 11:15"
+        "createdAt": "2026-12-21 11:15",
+        "paidInAdvance": false
     },
     {
         "id": 9,
@@ -105,7 +114,8 @@
         "status": "Served",
         "waiterId": 1,
         "waiterName": "Khi Khi",
-        "createdAt": "2026-12-21 11:30"
+        "createdAt": "2026-12-21 11:30",
+        "paidInAdvance": false
     },
     {
         "id": 10,
@@ -117,6 +127,20 @@
         "status": "Served",
         "waiterId": 2,
         "waiterName": "Mary",
-        "createdAt": "2026-12-21 11:45"
+        "createdAt": "2026-12-21 11:45",
+        "paidInAdvance": true
+    },
+    {
+        "id": 11,
+        "orderNumber": "ORD-011",
+        "tableNumber": "Table 08",
+        "customerName": "Emma",
+        "items": 3,
+        "total": 22000,
+        "status": "Paid",
+        "waiterId": 2,
+        "waiterName": "Mary",
+        "createdAt": "2026-12-21 11:45",
+        "paidInAdvance": true
     }
 ]

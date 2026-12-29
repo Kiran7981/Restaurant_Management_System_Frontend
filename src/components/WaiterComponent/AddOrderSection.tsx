@@ -49,10 +49,14 @@ const AddOrderSection = ({ open,onClose }: AddOrderSectionProps) => {
         setGuestName('');
         setGuestRequest('');
         setOrderItems({});
+        onClose();
     };
 
     const handleCancel = () => {
-        handleClose();
+        setSelectedTable('');
+        setGuestName('');
+        setGuestRequest('');
+        setOrderItems({});
     };
 
     const handleCreateOrder = () => {

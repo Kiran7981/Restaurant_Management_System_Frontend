@@ -3,6 +3,7 @@ import { NavLink, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
 
 import OverviewPage from "../pages/WaiterInterface/MainPages/OverviewPage";
+import OrdersPage from "../pages/WaiterInterface/MainPages/OrdersPage";
 import Placeholder from "../pages/Placeholder";
 
 import MenuIcon from "@mui/icons-material/Menu";
@@ -12,6 +13,7 @@ import OrderIcon from '@mui/icons-material/RestaurantMenu';
 import TableRestaurantIcon from "@mui/icons-material/TableRestaurant";
 import BillIcon from "@mui/icons-material/ReceiptLong";
 import SettingsIcon from "@mui/icons-material/Settings";
+
 
 const RootNavigatorW = () => {
     const [isOpen, setIsOpen] = useState(true);
@@ -110,7 +112,7 @@ const RootNavigatorW = () => {
             <main className="flex-1 min-w-0 relative z-10">
                 <Routes>
                     <Route path="/waiter" element={<OverviewPage />} />
-                    <Route path="/waiter/orders" element={<Placeholder />} />
+                    <Route path="/waiter/orders" element={<OrdersPage />} />
                     <Route path="/waiter/menu" element={<Placeholder />} />
                     <Route path="/waiter/tables" element={<Placeholder />} />
                     <Route path="/waiter/bill-payment" element={<Placeholder />} />
