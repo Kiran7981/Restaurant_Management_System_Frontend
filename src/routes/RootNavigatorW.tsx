@@ -113,6 +113,7 @@ const RootNavigatorW = () => {
                     <Route path="/waiter/orders" element={<Placeholder />} />
                     <Route path="/waiter/menu" element={<Placeholder />} />
                     <Route path="/waiter/tables" element={<Placeholder />} />
+                    <Route path="/waiter/bill-payment" element={<Placeholder />} />
                     <Route path="/waiter/settings" element={<Placeholder />} />
 
                     <Route

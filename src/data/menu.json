@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "name": "Chicken Fried Rice",
+        "category": "Main Course",
+        "price": 8500,
+        "description": "Fried rice with chicken and vegetables",
+        "status": "Available"
+    },
+    {
+        "id": 2,
+        "name": "Beef Burger",
+        "category": "Main Course",
+        "price": 10000,
+        "description": "Beef burger with cheese and vegetables",
+        "status": "Available"
+    },
+    {
+        "id": 3,
+        "name": "Chicken Wings",
+        "category": "Appetizers",
+        "price": 7000,
+        "description": "Crispy fried chicken wings",
+        "status": "Available"
+    },
+    {
+        "id": 4,
+        "name": "French Fries",
+        "category": "Snacks",
+        "price": 4000,
+        "description": "Crispy golden French fries",
+        "status": "Available"
+    },
+    {
+        "id": 5,
+        "name": "Orange Juice",
+        "category": "Drinks",
+        "price": 3500,
+        "description": "Fresh orange juice",
+        "status": "Available"
+    },
+    {
+        "id": 6,
+        "name": "Iced Coffee",
+        "category": "Drinks",
+        "price": 4500,
+        "description": "Chilled coffee",
+        "status": "Available"
+    },
+    {
+        "id": 7,
+        "name": "Chocolate Cake",
+        "category": "Desserts",
+        "price": 6000,
+        "description": "Chocolate cake with cream",
+        "status": "Available"
+    },
+    {
+        "id": 8,
+        "name": "Special Pizza",
+        "category": "Special Menu",
+        "price": 15000,
+        "description": "Special pizza with mixed toppings",
+        "status": "Available"
+    }
+]
