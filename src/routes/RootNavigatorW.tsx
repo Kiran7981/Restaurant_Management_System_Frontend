@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import OverviewPage from "../pages/WaiterInterface/MainPages/OverviewPage";
 import OrdersPage from "../pages/WaiterInterface/MainPages/OrdersPage";
+import MenuPage from "../pages/WaiterInterface/MainPages/MenuPage";
+import TablePage from "../pages/WaiterInterface/MainPages/TablePage";
 import Placeholder from "../pages/Placeholder";
 
 import MenuIcon from "@mui/icons-material/Menu";
@@ -13,11 +15,15 @@ import OrderIcon from '@mui/icons-material/RestaurantMenu';
 import TableRestaurantIcon from "@mui/icons-material/TableRestaurant";
 import BillIcon from "@mui/icons-material/ReceiptLong";
 import SettingsIcon from "@mui/icons-material/Settings";
-import MenuPage from "../pages/WaiterInterface/MainPages/MenuPage";
-import TablePage from "../pages/WaiterInterface/MainPages/TablePage";
+import BillPaymentPage from "../pages/WaiterInterface/MainPages/BillPaymentPage";
 
+import account from '../data/account.json';
 
-const RootNavigatorW = () => {
+interface RootNavigatorProps {
+    className?: string;
+}
+
+const RootNavigatorW = ({ className = "" }:RootNavigatorProps ) => {
     const [isOpen, setIsOpen] = useState(true);
 
     const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -30,7 +36,7 @@ const RootNavigatorW = () => {
         ${!isOpen ? "justify-center" : "justify-center md:justify-start"}`;
 
     return (
-        <div className="flex flex-1 min-w-0 items-stretch gap-2 sm:gap-3 md:gap-4">
+        <div className={`flex flex-1 min-w-0 items-stretch gap-2 sm:gap-3 md:gap-4 ${className}`}>
 
             {/* Sidebar */}
             <aside
@@ -65,7 +71,7 @@ const RootNavigatorW = () => {
 
                     {isOpen && (
                         <h2 className="text-[20px] font-bold">
-                            Waiter
+                            {account.role}
                         </h2>
                     )}
                 </div>
@@ -117,7 +123,7 @@ const RootNavigatorW = () => {
                     <Route path="/waiter/orders" element={<OrdersPage />} />
                     <Route path="/waiter/menu" element={<MenuPage />} />
                     <Route path="/waiter/tables" element={<TablePage />} />
-                    <Route path="/waiter/bill-payment" element={<Placeholder />} />
+                    <Route path="/waiter/bill-payment" element={<BillPaymentPage />} />
                     <Route path="/waiter/settings" element={<Placeholder />} />
 
                     <Route

@@ -73,9 +73,10 @@ const MenuTableComponent = ({
                     aria-label="Order status tabs"
                     sx={{
                         '& .MuiTab-root': {
+                            fontSize: '13px',
                             textTransform: 'none',
-                            fontSize: '14px',
                             color: '#806351',
+                            minWidth: '100px',
                         },
                         '& .Mui-selected': {
                             color: '#68432F',

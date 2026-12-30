@@ -11,7 +11,9 @@
         "waiterId": 1,
         "waiterName": "Khi Khi",
         "createdAt": "2026-12-21 09:30",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "UNPAID",
+        "paidAt": null
     },
     {
         "id": 2,
@@ -24,7 +26,9 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 09:45",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "UNPAID",
+        "paidAt": null
     },
     {
         "id": 3,
@@ -37,7 +41,9 @@
         "waiterId": 1,
         "waiterName": "Khi Khi",
         "createdAt": "2026-12-21 10:00",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 10:45"
     },
     {
         "id": 4,
@@ -50,7 +56,9 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 10:15",
-        "paidInAdvance": true
+        "paidInAdvance": true,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 10:15"
     },
     {
         "id": 5,
@@ -63,7 +71,9 @@
         "waiterId": 1,
         "waiterName": "Khi Khi",
         "createdAt": "2026-12-21 10:30",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "UNPAID",
+        "paidAt": null
     },
     {
         "id": 6,
@@ -76,7 +86,9 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 10:45",
-        "paidInAdvance": true
+        "paidInAdvance": true,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 10:45"
     },
     {
         "id": 7,
@@ -89,7 +101,9 @@
         "waiterId": 1,
         "waiterName": "Khi Khi",
         "createdAt": "2026-12-21 11:00",
-        "paidInAdvance": true
+        "paidInAdvance": true,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 11:00"
     },
     {
         "id": 8,
@@ -102,7 +116,9 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 11:15",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "UNPAID",
+        "paidAt": null
     },
     {
         "id": 9,
@@ -115,7 +131,9 @@
         "waiterId": 1,
         "waiterName": "Khi Khi",
         "createdAt": "2026-12-21 11:30",
-        "paidInAdvance": false
+        "paidInAdvance": false,
+        "paymentStatus": "UNPAID",
+        "paidAt": null
     },
     {
         "id": 10,
@@ -128,7 +146,9 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 11:45",
-        "paidInAdvance": true
+        "paidInAdvance": true,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 11:45"
     },
     {
         "id": 11,
@@ -141,6 +161,8 @@
         "waiterId": 2,
         "waiterName": "Mary",
         "createdAt": "2026-12-21 11:45",
-        "paidInAdvance": true
+        "paidInAdvance": true,
+        "paymentStatus": "PAID",
+        "paidAt": "2026-12-21 11:45"
     }
 ]
